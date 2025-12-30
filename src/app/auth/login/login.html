@@ -1,0 +1,12 @@
+<article>
+    <section class="text-center">
+        <form class="min-h-[100vh] gap-1 flex flex-col justify-center align-middle shadow w-[270px] m-auto" (ngSubmit)="login.login(email.value, pass.value)">
+            <div class="text-center">
+                <i class="fa-solid fa-right-to-bracket"></i>
+            </div>
+            <input class="m-2 placeholder-gray-400 text-center" #email required placeholder="E-Mail" type="email">
+            <input class="m-2 placeholder-gray-400 text-center" #pass required placeholder="Password" type="password">
+            <button class="btn btn-dark m-2" type="submit">Login</button>
+        </form>
+    </section>
+</article>

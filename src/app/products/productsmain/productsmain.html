@@ -1,0 +1,37 @@
+<article class="m-2 flex flex-col gap-1">
+    <section class="flex gap-1">
+        <form (ngSubmit)="productsrv.AddToMock(mainF)" #mainF="ngForm" class="flex justify-center m-auto gap-1">
+            <input placeholder="Name" class="form-control" name="NameOf" ngModel type="text">
+            <input placeholder="Price" class="form-control" name="PriceOf" ngModel type="number">
+            <input placeholder="Stock" class="form-control" name="Stock" ngModel type="number">
+            <button class="btn btn-dark" type="submit">Add</button>
+        </form>
+    </section>
+    <section>
+        <form #searchF="ngForm" (ngSubmit)="productsrv.SearchFor(searchbox.value)" class="flex gap-1">
+            <input #searchbox (input)="productsrv.SearchFor(searchbox.value)" class="form-control" type="search">
+            <button class="btn btn-dark">Search</button>
+        </form>
+    </section>
+    <section class="text-center flex flex-col justify-center align-middle">
+        <table>
+            <tr>
+                <th>Operations</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+            </tr>
+            @for (product of productsrv.products; track $index) 
+            {
+                <tr>
+                    <td (click)="productsrv.DeleteFromMock(product)"><button type="button" class="btn btn-dark m-1">Delete</button></td>
+                    <td>{{product.Name}}</td>
+                    <td>{{product.Price}}</td>
+                    <td>{{product.Stock}}</td>
+                    <td>{{product.Stock === 0 ? 'Out of Stock' : 'On Stock'}}</td>
+                </tr>
+            }
+        </table>
+    </section>
+</article>
